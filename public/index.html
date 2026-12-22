@@ -39,9 +39,6 @@ p{margin:0}a{color:inherit}
 .top,.f1,.lead,.act,.see,.say p,.end>*{position:relative;z-index:3}
 #ball{position:fixed;left:0;top:0;z-index:2;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;will-change:transform}
 #glow{position:fixed;left:0;top:0;z-index:1;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgb(255 30 60/.62),rgb(255 30 60/.2) 62%,transparent);will-change:transform}
-.kick{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.kick[hidden]{display:none}#fx{z-index:21}
-#ball.top{z-index:20}
-button.slot{position:relative;z-index:2;display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .no3d #ball,.no3d #glow{display:none}.no3d .hero .slot,.no3d .end .slot{background:url(ball.webp) center/contain no-repeat;position:relative;z-index:2}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:clip}
 .bg{position:absolute;inset:-60px 0 0;z-index:0;background:linear-gradient(rgb(11 2 4/.25),rgb(11 2 4/.5) 45%,var(--bg) 96%),url(hero.webp) center top/cover;will-change:transform}
@@ -63,10 +60,10 @@ h1{display:contents}
 .js .f0{animation:up .8s cubic-bezier(.2,.8,.2,1) both}.js .f1{animation:up .8s .12s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{transform:translateY(38%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(-20% -10% -20% -10%)}}
 </style>
-<canvas id="man" class="kick" aria-hidden="true" hidden></canvas><canvas id="ball" width="800" height="800" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><canvas id="fx" class="kick" aria-hidden="true" hidden></canvas>
+<canvas id="ball" width="800" height="800" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
 <header class="hero"><div class="bg" id="bg"></div>
  <div class="top"><span><img src="logo.png" alt="" width="42" height="42">Apuestas.Guru</span><span class="pill">+650 en el grupo</span></div>
- <h1><span class="f0">Pronósticos</span> <button class="slot" id="shoot" type="button" data-ball aria-label="Chutar el balón"></button> <span class="f1">de fútbol gratis</span></h1>
+ <h1><span class="f0">Pronósticos</span> <span class="slot" data-ball></span> <span class="f1">de fútbol gratis</span></h1>
  <div class="act">
   <p class="lead">Opina, compara y discute cada partido en el grupo de Telegram de Apuestas.Guru.</p>
   <div><a class="cta" data-cta="hero" href="https://t.me/+0r4fWsEHssNkNDhk"><svg aria-hidden="true"><use href="#tg"/></svg>Unirme gratis en Telegram</a>
@@ -180,7 +177,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a,.lnk{display:inli
 
 <script src="config.js"></script>
 <script src="ball.js"></script>
-<script src="kick.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -194,7 +190,6 @@ function ask(on){
   $("consent").hidden = !on;
   document.documentElement.classList.toggle("ask", on);
   document.documentElement.style.setProperty("--c", on ? $("consent").offsetHeight + "px" : "0px");
-  requestAnimationFrame(() => measure());
 }
 addEventListener("resize", () => {if (!$("consent").hidden) ask(true)});
 function loadPixel(){
@@ -232,23 +227,6 @@ const cv = $("ball"), glow = $("glow"), phone = $("phone"), lit = $("lit");
 const ball = createBall(cv); if (!ball) root.classList.add("no3d");
 lit.innerHTML = lit.textContent.split(" ").map(w => `<span>${w}</span>`).join(" ");
 const words = [...lit.children];
-
-// Удар в экран: один раз при загрузке и по тапу на мяч
-const kick = ball && !still ? createKick($("man"), $("fx")) : null;
-let kt = null, kReady = false, kHit = false, kY = 0;
-function shoot(){
-  if (!kick || kt !== null) return;
-  kt = 0; kHit = false; kY = scrollY; $("man").hidden = $("fx").hidden = false;
-}
-function endKick(){kt = null; $("man").hidden = $("fx").hidden = true; cv.classList.remove("top")}
-function impact(){
-  kHit = true; navigator.vibrate?.(60);
-  document.querySelector(".hero").animate([[0,0],[-13,9],[11,-10],[-8,-6],[6,5],[-3,2],[0,0]].map(([x, y]) => ({transform:`translate(${x}px,${y}px)`})), {duration:380});
-  document.querySelector(".f1").animate([{transform:"scale(1.35)"},{transform:"scale(.96)",offset:.6},{transform:"none"}], {duration:620, delay:90, easing:"ease-out"});
-}
-$("shoot").addEventListener("click", () => {shoot(); track("BallKick")});
-if (scrollY < 20) shoot();
-Promise.race([document.fonts?.ready, new Promise(f => setTimeout(f, 700))]).then(() => setTimeout(() => kReady = true, 150));
 new IntersectionObserver((es, o) => es.forEach(e => {if (e.isIntersecting) {e.target.classList.add("on"); o.disconnect()}}), {threshold:.25}).observe($("chat"));
 [...$("chat").children].forEach((m, i) => m.style.setProperty("--i", i));
 
@@ -277,19 +255,7 @@ function frame(now){
   // На метке мяч стоит в вёрстке, между метками летит по экрану
   const k = ease(t), ya = a.y - (t > 0 ? a.s : y), yb = b.y - (y > b.s ? y : b.s);
   const X = a.x + (b.x - a.x)*k + Math.sin(k*Math.PI)*vw*(i % 2 ? .12 : -.12), Y = ya + (yb - ya)*k + (still ? 0 : Math.sin(now/900)*5), S = a.d + (b.d - a.d)*k;
-  if (kt !== null && Math.abs(y - kY) > 40) endKick();          // человек листает: не мешаем
-  if (kt !== null) {
-    if (kReady) kt += Math.min(dt, .034);
-    const v = {w:root.clientWidth, h:innerHeight, x:stops[0].x, y:stops[0].y - y, b:stops[0].d}, q = kick.ball(kt, v);
-    if (!kHit && kt >= kick.IMPACT) impact();
-    kick.draw(kt, v); spin += dt*(q.spin - .55);
-    cv.classList.toggle("top", q.top);
-    const f = 1 + (q.squash || 0);
-    cv.style.transform = `translate3d(${q.x}px,${q.y}px,0) scale(${q.s/400*f},${q.s/400/f})`;
-    glow.style.transform = `translate3d(${q.x}px,${q.y}px,0) scale(${Math.min(q.s, v.b)/400*1.55})`;
-    ball.draw(spin, .35);
-    if (kt > kick.END) endKick();
-  } else if (ball) {
+  if (ball) {
     cv.style.transform = `translate3d(${X}px,${Y}px,0) scale(${S/400})`;
     glow.style.transform = `translate3d(${X}px,${Y}px,0) scale(${S/400*1.55})`;
     if (Y + S/2 > 0 && Y - S/2 < innerHeight && (!half || (tick ^= 1))) ball.draw(spin, .35 + y*.0011);
