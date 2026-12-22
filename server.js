@@ -1,3 +1,4 @@
+const {matchday}=require("./fixtures");
 const http = require("http"), fs = require("fs"), path = require("path");
 const dir = path.join(__dirname, "public");
 const types = {".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2"};
@@ -11,6 +12,10 @@ const files = Object.fromEntries(fs.readdirSync(dir).map(f => ["/" + f, fs.readF
 
 http.createServer((req, res) => {
   let p = req.url.split("?")[0];
+  if(p==="/api/match"){
+    res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});
+    return matchday().then(match=>res.end(JSON.stringify({match}))).catch(()=>res.end(JSON.stringify({match:null})));
+  }
   if (p === "/health") return res.end("ok");
   if (p === "/") p = "/index.html";
   if (!files[p]) { res.writeHead(404, {"Content-Type": "text/plain"}); return res.end("Not found"); }
