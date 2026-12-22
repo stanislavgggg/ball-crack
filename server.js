@@ -4,8 +4,10 @@ const dir = path.join(__dirname, "public");
 const types = {".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".png":"image/png",".webp":"image/webp",".woff2":"font/woff2"};
 const link = process.env.TELEGRAM_LINK || "https://t.me/+0r4fWsEHssNkNDhk";
 if (!/^https:\/\/t\.me\//.test(link)) throw new Error("TELEGRAM_LINK must start with https://t.me/");
-const pixelId = (process.env.META_PIXEL_ID || "").trim();
-if (pixelId && !/^\d+$/.test(pixelId)) throw new Error("META_PIXEL_ID must contain digits only");
+const raw = (process.env.META_PIXEL_ID || "").trim().replace(/^"(.*)"$/, "$1");
+const ids = [...new Set(raw.split(",").map(id=>id.trim()).filter(Boolean))];
+if (ids.some(id => !/^\d+$/.test(id))) throw new Error("META_PIXEL_ID must contain numeric IDs separated by commas");
+const pixelId = ids.join(",");
 const config = "window.LANDING_CONFIG = " + JSON.stringify({telegramLink: link, pixelId, clickEvent: process.env.META_CLICK_EVENT || "Lead"}) + ";";
 // Only these files are served
 const files = Object.fromEntries(fs.readdirSync(dir).map(f => ["/" + f, fs.readFileSync(path.join(dir, f))]));
