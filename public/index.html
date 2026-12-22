@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apuestas.Guru Comunidad</title>
+<meta name="claude:search" content="Mobile-first landing page in Spanish that sends visitors to the Apuestas.Guru football predictions group on Telegram. A 3D red and black football spins under a night stadium and travels down the page as you scroll, past sample posts, to a blue Telegram button.">
+<meta name="description" content="Pronósticos de fútbol y charla con otros aficionados en Telegram. Gratis. Solo mayores de 18 años.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0204">
+<link rel="icon" href="logo.png">
+<link rel="preload" href="hero.webp" as="image">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="saira.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Saira;src:url(saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0204;--panel:#1c070c;--line:#4a1620;--red:#ff2a45;--tg:#2aa1ec;--ink:#fff;--soft:#e9cfd3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Saira,Arial,sans-serif;overflow-x:clip}
+html,main{overflow-x:clip}
+h1,h2{margin:0;font-weight:800;font-stretch:62%;line-height:.96;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(50px,14vw,120px);line-height:.88}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in{width:min(1120px,100% - 36px);margin-inline:auto}
+.cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:11px;width:100%;max-width:440px;min-height:64px;padding:12px 18px;border-radius:14px;background:linear-gradient(#45b6fa,#1a86d6);box-shadow:0 8px 30px rgb(42 161 236/.45),inset 0 1px 0 rgb(255 255 255/.45);color:#fff;font-weight:750;font-size:clamp(16px,5.1vw,21px);white-space:nowrap;line-height:1.15;text-decoration:none;text-shadow:0 1px 2px rgb(0 40 80/.55)}
+.cta svg{width:27px;height:27px;flex:none}
+.cta:active{transform:scale(.98)}
+.cta::after{content:"";position:absolute;inset:0 auto 0 -40%;width:30%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.45),transparent);animation:sh 4.500s 1.500s infinite}
+@keyframes sh{0%{left:-40%}22%,100%{left:120%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.7 3.3 2.900 10.600c-1.100.4-1.100 1.600 0 1.900l4.700 1.500 1.800 5.600c.3.9 1.200 1 1.800.4l2.600-2.500 4.800 3.600c.8.5 1.700.1 1.900-.9L23.400 4.700c.2-1.200-.7-1.800-1.700-1.400ZM9.600 14.800l-.4 3-1.300-4.300L18 7l-8.400 7.800Z"/></symbol>
+<symbol id="ok" viewBox="0 0 20 20"><path d="m4 10.500 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<style>
+.top,.f1,.lead,.act,.see,.say p,.end>*{position:relative;z-index:3}
+#ball{position:fixed;left:0;top:0;z-index:2;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;will-change:transform}
+#glow{position:fixed;left:0;top:0;z-index:1;width:400px;height:400px;margin:-200px 0 0 -200px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgb(255 30 60/.62),rgb(255 30 60/.2) 62%,transparent);will-change:transform}
+.no3d #ball,.no3d #glow{display:none}.no3d .hero .slot,.no3d .end .slot{background:url(ball.webp) center/contain no-repeat;position:relative;z-index:2}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:clip}
+.bg{position:absolute;inset:-60px 0 0;z-index:0;background:linear-gradient(rgb(11 2 4/.25),rgb(11 2 4/.5) 45%,var(--bg) 96%),url(hero.webp) center top/cover;will-change:transform}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 18px 8px;font-weight:700;font-size:15px}
+.top span{display:flex;align-items:center;gap:9px}.top img{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--red)}
+.pill{white-space:nowrap;padding:5px 12px;border-radius:99px;background:rgb(11 2 4/.75);border:1px solid var(--red);font-size:14px;font-weight:650}
+h1{display:contents}
+.f0,.f1{display:block;white-space:nowrap;font-weight:850;font-stretch:58%;letter-spacing:-.01em}
+.f0{position:relative;z-index:1;margin-top:1svh;font-size:min(23.2vw,var(--A)*.3);line-height:.86}
+.f1{margin-top:calc(var(--b)*-.27);font-size:min(16.3vw,var(--A)*.19);line-height:.9;text-shadow:0 4px 26px #0b0204,0 0 60px #0b0204}
+.hero{--A:calc(100svh - var(--c,0px));--f:390px;--b:max(100px,min(76vw,var(--A)*.45,(var(--A) - var(--f))/.615));padding-bottom:var(--c,0px)}
+.ask .hero{--f:350px}
+.slot{width:var(--b);height:var(--b);flex:none}
+.hero .slot{margin-top:calc(var(--b)*-.115)}
+.top{margin-bottom:auto}.act{margin-bottom:auto;display:flex;flex-direction:column;align-items:center;width:100%;padding:0 18px 26px}
+.lead{margin:12px 0 16px;max-width:25em;font-size:17px;line-height:1.36;text-shadow:0 1px 10px #0b0204}
+.fine{margin-top:12px;font-size:14px;color:var(--soft)}
+@media(min-width:900px){.act{margin-top:16px;flex-direction:row;justify-content:center;gap:34px;padding-bottom:34px}.lead{text-align:left;font-size:19px;margin:16px 0}.act>div{width:400px}.pill{font-size:15px}}
+.js .f0{animation:up .8s cubic-bezier(.2,.8,.2,1) both}.js .f1{animation:up .8s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(38%);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(-20% -10% -20% -10%)}}
+</style>
+<canvas id="ball" width="800" height="800" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<header class="hero"><div class="bg" id="bg"></div>
+ <div class="top"><span><img src="logo.png" alt="" width="42" height="42">Apuestas.Guru</span><span class="pill">+650 en el grupo</span></div>
+ <h1><span class="f0">Pronósticos</span> <span class="slot" data-ball></span> <span class="f1">de fútbol gratis</span></h1>
+ <div class="act">
+  <p class="lead">Opina, compara y discute cada partido en el grupo de Telegram de Apuestas.Guru.</p>
+  <div><a class="cta" data-cta="hero" href="https://t.me/+0r4fWsEHssNkNDhk"><svg aria-hidden="true"><use href="#tg"/></svg>Unirme gratis en Telegram</a>
+  <p class="fine">Sin registro. Solo mayores de 18 años.</p></div>
+ </div>
+</header>
+
+<main>
+<style>
+.see{padding-block:70px 40px;display:grid;gap:34px;justify-items:center}
+.see h2{justify-self:start}
+.see .in{display:contents}
+.stage{position:relative;width:min(360px,100%);perspective:1100px}
+.stage .slot{position:absolute;--b:min(250px,62vw);right:-22%;top:-17%}
+.phone{border:9px solid #000;border-radius:40px;background:#0e1621;box-shadow:0 0 0 2px #7c2a37,0 40px 80px #000;overflow:hidden;text-align:left;font:15px/1.4 Roboto,"Segoe UI",system-ui,sans-serif;transform-origin:50% 100%;will-change:transform}
+.bar1{display:flex;align-items:center;gap:11px;padding:14px 16px 11px;background:#17212b}
+.bar1 img{width:40px;height:40px;border-radius:50%}.bar1 b{display:block;font-size:15.5px}.bar1 small{color:#9fb3c4;font-size:13px}
+.chat{padding:14px 10px 18px;display:grid;gap:9px;background:linear-gradient(#0e1621,#1a0c14)}
+.day{justify-self:center;padding:2px 11px;border-radius:99px;background:rgb(0 0 0/.45);font-size:13px}
+.msg{max-width:94%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#1f2d3b}
+.msg b{display:block}.msg small{display:block;text-align:right;color:#9fb3c4;font-size:13px;margin-top:2px}
+.msg.win{background:#17452f}.msg.lose{background:#5a1622}.msg.win small,.msg.lose small{color:#e3d5d8}
+.js .chat>*{opacity:0;transform:translateY(16px) scale(.96);transition:opacity .35s,transform .35s;transition-delay:calc(var(--i)*.38s)}
+.js .chat.on>*{opacity:1;transform:none}
+.cap{position:relative;z-index:1;max-width:24em;font-size:16px;text-shadow:0 1px 10px #0b0204,0 0 4px #0b0204;text-align:center}
+@media(min-width:900px){.see{width:min(1120px,100% - 80px);margin:auto;grid-template-columns:1.2fr 1fr;align-items:center;padding-block:130px 90px;column-gap:70px}.see .stage{grid-column:2;grid-row:1/3}.see h2{align-self:end}.cap{justify-self:start;align-self:start;text-align:left;font-size:19px}.stage .slot{--b:330px;right:-34%}}
+</style>
+<section class="see in">
+ <h2>Acierto o fallo, se publica</h2>
+ <div class="stage"><span class="slot" data-ball></span>
+  <div class="phone" id="phone">
+   <div class="bar1"><img src="logo.png" alt=""><div><b>APUESTAS.GURU</b><small>Canal de Telegram</small></div></div>
+   <div class="chat" id="chat">
+    <div class="day">13 de diciembre</div>
+    <div class="msg"><b>⚽ Arsenal - Bournemouth</b>Pick: Arsenal gana<br>«Creo que se está exagerando su mala racha, ya que siguen líderes de la Premier…»<small>10:17</small></div>
+    <div class="msg win"><b>✅ Facilísimo</b><small>16:16</small></div>
+    <div class="day">21 y 22 de diciembre</div>
+    <div class="msg"><b>⚽ Athletic - Betis</b>Pick: Betis gana o empata<small>13:38</small></div>
+    <div class="msg lose"><b>❌ El Betis no fue capaz de puntuar</b>Seguimos 💪<small>12:12</small></div>
+   </div>
+  </div>
+ </div>
+ <p class="cap">Extractos de nuestro canal, con el motivo de cada pronóstico y su resultado.</p>
+</section>
+
+<style>
+.say{position:relative;padding-block:90px 110px}
+.say p{filter:drop-shadow(0 0 7px #0b0204);font-weight:800;font-stretch:62%;text-transform:uppercase;font-size:clamp(46px,12.6vw,116px);line-height:.93;letter-spacing:-.005em}
+.say p span{transition:opacity .25s}
+.js .say p span{opacity:.2}.js .say p span.lit{opacity:1}
+.say .slot{position:absolute;--b:min(300px,70vw);left:70%;top:50%}
+@media(min-width:900px){.say .slot{left:76%;top:14%}}
+</style>
+<section class="say"><span class="slot" data-ball></span><div class="in"><p id="lit">Publica tu pronóstico. Discute el de los demás. O entra solo a leer: aquí no hace falta apostar.</p></div></section>
+
+<style>
+.end{position:relative;overflow:clip;padding:64px 18px 0;display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:-6vw}
+.end::before{content:"";position:absolute;inset:0;z-index:0;background:#cf0c2b;clip-path:polygon(0 6vw,100% 0,100% 100%,0 100%)}
+.end h2{font-size:clamp(88px,29vw,300px);line-height:.8;padding-top:7vw}
+.end .how{margin:22px 0 20px;max-width:21em;font-size:19px;font-weight:600;line-height:1.35}
+.end .cta{color:#fff;background:linear-gradient(#167ec9,#0b5c9c);box-shadow:0 10px 30px rgb(60 0 10/.5),inset 0 1px 0 rgb(255 255 255/.4)}
+.apps{margin-top:20px;font-size:15px}
+.apps a{display:inline-flex;align-items:center;min-height:44px;padding:0 5px;font-weight:700}
+.end .slot{position:static;z-index:auto;--b:min(118vw,760px);margin-top:18px;margin-bottom:calc(var(--b)*-.48)}
+</style>
+<section class="end" id="end">
+ <h2>¿Entras?</h2>
+ <p class="how">Pulsa el botón, se abre Telegram y dale a «Unirse».</p>
+ <a class="cta" data-cta="steps" href="https://t.me/+0r4fWsEHssNkNDhk"><svg aria-hidden="true"><use href="#tg"/></svg>Unirme gratis en Telegram</a>
+ <p class="apps">¿No tienes Telegram?<br><a href="https://apps.apple.com/app/telegram-messenger/id686449807">App Store</a> <a href="https://play.google.com/store/apps/details?id=org.telegram.messenger">Google Play</a></p>
+ <span class="slot" data-ball></span>
+</section>
+</main>
+
+<style>
+/* .99: с полностью непрозрачным футером Chrome срезает слой мяча */
+footer{position:relative;z-index:3;background:rgb(11 2 4/.99);padding-block:30px 112px;font-size:14px;color:var(--soft)}
+footer .in{display:grid;gap:12px}
+footer p a{display:inline-block;padding:11px 3px;margin:-11px -3px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a,.lnk{display:inline-flex;align-items:center;min-height:44px}
+.bar{position:fixed;inset:auto 0 0;z-index:5;padding:10px 14px calc(12px + env(safe-area-inset-bottom));pointer-events:none;transform:translateY(130%);visibility:hidden;transition:transform .2s,visibility .2s}
+.bar.on{transform:none;visibility:visible}.bar .cta{pointer-events:auto;margin:auto;min-height:58px}
+@media(min-width:900px){.bar{display:none}footer{padding-bottom:36px}}
+.consent{position:fixed;inset:auto 0 0;z-index:9;background:#fff;color:#111;padding:14px 18px calc(14px + env(safe-area-inset-bottom));font-size:14px;line-height:1.4}
+.consent[hidden],.lnk[hidden]{display:none}
+.consent div{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.consent p{flex:1 1 300px}.consent span{display:flex;gap:10px;flex:1 1 240px}
+.consent button{flex:1;min-height:44px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;font:700 15px Saira,Arial,sans-serif;cursor:pointer}
+.consent :focus-visible{outline-color:#111}
+.lnk{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:350px){.top{padding-inline:12px}.top img{width:34px;height:34px}.top span{gap:7px;font-size:14px}.top .pill{padding:4px 9px;font-size:13px}.lead{font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){
+ .hero{--b:calc(var(--A)*.44);display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto auto auto 1fr;justify-items:center;column-gap:20px;padding-inline:max(10px,env(safe-area-inset-left)) 10px}
+ .top{grid-column:1/3;margin:0;padding-bottom:0}.f0,.hero .slot,.f1{grid-column:1}
+ .f0{font-size:min(11.5vw,var(--A)*.27);margin-top:0}.f1{font-size:min(8.200vw,var(--A)*.2)}
+ .act{grid-column:2;grid-row:2/5;align-self:center;margin:0;padding:0 8px;flex-direction:column;gap:0}.act>div{width:100%}.lead{text-align:center;font-size:17px;margin:0 0 14px}
+ h2{font-size:64px}.say p{font-size:54px}.end h2{font-size:120px;padding-top:4vw}.end .slot{--b:56vw}.see{padding-block:50px 30px}
+ .bar .cta{min-height:48px;max-width:330px;margin-right:0}
+}
+</style>
+<footer><div class="in">
+ <p>18+. El juego puede generar adicción. Los pronósticos son opiniones y no garantizan resultados. Ayuda: <a href="https://fejar.org/">FEJAR</a>. Autoexclusión e información: <a href="https://www.jugarbien.es/">jugarbien.es</a>.</p>
+ <nav aria-label="Información legal"><a href="https://casasdeapuestas.guru/politica-de-privacidad/">Privacidad</a><a href="https://casasdeapuestas.guru/politica-de-cookies/">Cookies</a><a href="https://casasdeapuestas.guru/terminos-y-condiciones/">Términos</a><button class="lnk" id="reopen" hidden>Preferencias de cookies</button></nav>
+ <p>Página independiente de Telegram y de Meta.</p>
+</div></footer>
+
+<div class="bar" id="bar"><a class="cta" data-cta="sticky" href="https://t.me/+0r4fWsEHssNkNDhk"><svg aria-hidden="true"><use href="#tg"/></svg>Unirme gratis en Telegram</a></div>
+<div class="consent" id="consent" role="region" aria-label="Cookies" hidden><div>
+ <p>Usamos el píxel de Meta para medir los anuncios, solo si aceptas. <a href="https://casasdeapuestas.guru/politica-de-cookies/">Más información</a></p>
+ <span><button id="no">Rechazar</button><button id="yes">Aceptar</button></span></div></div>
+
+<script src="config.js"></script>
+<script src="ball.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const cfg = Object.assign({telegramLink:"https://t.me/+0r4fWsEHssNkNDhk",pixelId:"",clickEvent:"Lead"}, window.LANDING_CONFIG);
+const store = {get(){try{return localStorage.getItem("ag_consent")}catch{return null}},set(v){try{localStorage.setItem("ag_consent",v)}catch{}}};
+
+// Píxel de Meta: solo tras el consentimiento
+let pixel = false;
+// Пока баннер cookies открыт, первый экран ужимается, чтобы кнопка была видна
+function ask(on){
+  $("consent").hidden = !on;
+  document.documentElement.classList.toggle("ask", on);
+  document.documentElement.style.setProperty("--c", on ? $("consent").offsetHeight + "px" : "0px");
+}
+addEventListener("resize", () => {if (!$("consent").hidden) ask(true)});
+function loadPixel(){
+  if (pixel || !cfg.pixelId) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", cfg.pixelId); fbq("track", "PageView"); pixel = true;
+}
+const STANDARD = ["Lead","Contact","Subscribe","CompleteRegistration","ViewContent"];
+const track = (name, data) => {if (pixel) fbq(STANDARD.includes(name) ? "track" : "trackCustom", name, data)};
+if (cfg.pixelId) {
+  $("reopen").hidden = false;
+  if (store.get() === "yes") loadPixel(); else if (store.get() !== "no") {ask(true)}
+}
+$("yes").addEventListener("click", () => {store.set("yes"); ask(false); loadPixel()});
+$("no").addEventListener("click", () => {const was = pixel; store.set("no"); ask(false); if (was) location.reload()});
+$("reopen").addEventListener("click", () => ask(true));
+
+// Botones a Telegram (un solo evento de conversión por visita)
+let sent = false;
+document.querySelectorAll("[data-cta]").forEach(a => {
+  a.href = cfg.telegramLink;
+  a.addEventListener("click", () => {if (!sent) {track(cfg.clickEvent, {content_name:a.dataset.cta}); sent = pixel}});
+});
+
+// Barra fija en móvil cuando no hay otro botón a la vista
+const seen = new Set();
+const io = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+  $("bar").classList.toggle("on", !seen.size);
+});
+document.querySelectorAll('[data-cta="hero"],[data-cta="steps"]').forEach(a => io.observe(a));
+// Движение: мяч едет между метками [data-ball], скролл крутит его и наклоняет телефон
+const root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = $("ball"), glow = $("glow"), phone = $("phone"), lit = $("lit");
+const ball = createBall(cv); if (!ball) root.classList.add("no3d");
+lit.innerHTML = lit.textContent.split(" ").map(w => `<span>${w}</span>`).join(" ");
+const words = [...lit.children];
+new IntersectionObserver((es, o) => es.forEach(e => {if (e.isIntersecting) {e.target.classList.add("on"); o.disconnect()}}), {threshold:.25}).observe($("chat"));
+[...$("chat").children].forEach((m, i) => m.style.setProperty("--i", i));
+
+let stops = [], vh = innerHeight, vw = innerWidth;
+function measure(){
+  // Адресная строка телефона меняет высоту: мелкие изменения не учитываем, иначе мяч дёргается
+  if (innerWidth !== vw || Math.abs(innerHeight - vh) > 120) vh = innerHeight;
+  vw = innerWidth;
+  const max = root.scrollHeight - vh;
+  stops = [...document.querySelectorAll("[data-ball]")].map(e => {
+    let y = 0, x = 0, n = e; while (n) {y += n.offsetTop; x += n.offsetLeft; n = n.offsetParent}
+    const d = e.offsetWidth, cy = y + d/2;
+    return {x:x + d/2, y:cy, d, s:Math.min(max, Math.max(0, cy - vh*.55))};
+  });
+  stops[0].s = 0;
+  stops[stops.length-1].s = Math.min(max, $("end").offsetTop - vh*.25);
+}
+const ease = t => t*t*(3 - 2*t);
+let spin = .5, last = 0, prevY = scrollY, vel = 0;
+function frame(now){
+  const y = scrollY, dt = Math.min(.05, (now - last)/1000); last = now;
+  vel += ((y - prevY) - vel)*.2; prevY = y;
+  if (!still) spin += dt*.55 + vel*.006;
+  let i = 0; while (i < stops.length - 2 && y > stops[i+1].s) i++;
+  const a = stops[i], b = stops[i+1], t = Math.max(0, Math.min(1, (y - a.s)/Math.max(1, b.s - a.s)));
+  // На метке мяч стоит в вёрстке, между метками летит по экрану
+  const k = ease(t), ya = a.y - (t > 0 ? a.s : y), yb = b.y - (y > b.s ? y : b.s);
+  const X = a.x + (b.x - a.x)*k + Math.sin(k*Math.PI)*vw*(i % 2 ? .12 : -.12), Y = ya + (yb - ya)*k + (still ? 0 : Math.sin(now/900)*5), S = a.d + (b.d - a.d)*k;
+  if (ball) {
+    cv.style.transform = `translate3d(${X}px,${Y}px,0) scale(${S/400})`;
+    glow.style.transform = `translate3d(${X}px,${Y}px,0) scale(${S/400*1.55})`;
+    if (Y + S/2 > 0 && Y - S/2 < innerHeight && (!half || (tick ^= 1))) ball.draw(spin, .35 + y*.0011);
+  }
+  if (!still) {
+    $("bg").style.transform = `translate3d(0,${y*.22}px,0) scale(${1 + Math.min(y, vh)/vh*.12})`;
+    const r = phone.parentNode.getBoundingClientRect(), q = Math.max(0, Math.min(1, (r.top - vh*.12)/(vh*.75)));
+    phone.style.transform = `rotateX(${q*34}deg) rotateY(${-9 + q*4}deg) rotateZ(${q*3}deg)`;
+  }
+  const L = lit.getBoundingClientRect(), p = still ? 1 : (vh*.82 - L.top)/(L.height + vh*.18);
+  words.forEach((w, j) => w.classList.toggle("lit", p*words.length > j));
+    // Слабый телефон: уменьшаем разрешение мяча
+  if (ball && dt > .001) {
+    slow = slow*.95 + dt*.05;
+    if (++n > 50 && slow > .024) {if (cv.width > 480) {cv.width = cv.height = Math.round(cv.width*.7); ball.draw(spin, .35 + y*.0011)} else half = true; n = 0; slow = .016}
+  }
+  requestAnimationFrame(frame);
+}
+let slow = .016, n = 0, half = false, tick = 0;
+if (ball && vw < 700) cv.width = cv.height = 680;
+measure(); addEventListener("resize", measure); addEventListener("load", measure); document.fonts?.ready.then(measure);
+new ResizeObserver(measure).observe(document.body);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
